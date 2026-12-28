@@ -83,15 +83,15 @@ doctor exit code: 1
 
 `2` isn't an error here, and it's easy to hit: a missing `secrets.json` or an available update is a warning. Skipped checks never count.
 
-:::caution[A hand-written config needs `Tools` and `Security` sections]
-A `netclaw.json` with no `Tools` section fails Tool Audience Profiles (`Tools section is missing; tool trust policy cannot be evaluated`), and one with no `Security` section fails Security Policy (`Security section is missing; strict fallback defaults are active (Public posture, shell disabled)`). Doctor exits `1` either way, and the daemon denies `shell_execute` because the config gets the strict Public posture. Configs written by `netclaw init` have both. If you write the file yourself, add them. For a Personal install that runs shell commands:
+:::caution[No `Security` section means no shell]
+A `netclaw.json` with no `Tools` section is fine: each audience gets the posture defaults. With no `Security` section, Security Policy warns (`DeploymentPosture not set; strict fallback resolved to Public with shell Off.`) and the daemon denies `shell_execute`. A warning alone makes doctor exit `2`. Configs written by `netclaw init` have a `Security` section. For a Personal install that runs shell commands:
 
 ```json
 "Tools": { "ShellMode": "HostAllowed" },
 "Security": { "DeploymentPosture": "Personal", "ShellExecutionMode": "HostAllowed", "StrictDefaults": true }
 ```
 
-Or run [`netclaw init`](/cli/init/) to write both for you.
+Or run [`netclaw init`](/cli/init/) to set this up.
 :::
 
 ```bash
@@ -110,9 +110,9 @@ Doctor runs the checks in this order. Config files live under `~/.netclaw/config
 | # | Check | Warns or fails when |
 |---|-------|---------------------|
 | 1 | **Config Schema** | `netclaw.json` isn't valid JSON, has a bad `configVersion`, or doesn't match the schema. A missing `configVersion` warns. |
-| 2 | **Tool Audience Profiles** | `netclaw.json` has no `Tools` section. Also fails when a Public or Team profile sets `ToolsMode`, `McpServersMode` or a file mode to `All`. Fails when a `ToolOverrides` or `McpServerDefaults` key contains a colon, such as `file_write:control-plane`. The key is ignored and `--fix` doesn't touch it. Valid forms are `tool_name`, `server/tool` and `server__tool`. In 0.27.1 and earlier a colon key silently bound the tool to Auto. Warns when an override key has no value (`null`, `{}`, `[]`) or can't be a tool name, a profile's `WriteFiles` is wider than its `ReadFiles`, the sessions directory sits under the OS temp directory, an MCP server has no grants or approval default, the Personal allowlist excludes an enabled MCP server, a Public or Team `AllowedTools` list lacks `tool_output_read`, `shell_execute` is set to `Approval` while `ShellMode` is `Off`, or Personal sets `shell_execute` to `Auto`. |
+| 2 | **Tool Audience Profiles** | `Tools` isn't an object. A missing `Tools` section is fine. Also fails when a Public or Team profile sets `ToolsMode`, `McpServersMode` or a file mode to `All`. Fails when a `ToolOverrides` or `McpServerDefaults` key contains a colon, such as `file_write:control-plane`. The key is ignored and `--fix` doesn't touch it. Valid forms are `tool_name`, `server/tool` and `server__tool`. In 0.27.1 and earlier a colon key silently bound the tool to Auto. Warns when an override key has no value (`null`, `{}`, `[]`) or can't be a tool name, a profile's `WriteFiles` is wider than its `ReadFiles`, the sessions directory sits under the OS temp directory, an MCP server has no grants or approval default, the Personal allowlist excludes an enabled MCP server, a Public or Team `AllowedTools` list lacks `tool_output_read`, `shell_execute` is set to `Approval` while `ShellMode` is `Off`, or Personal sets `shell_execute` to `Auto`. |
 | 3 | **Tool approval grants** | A saved grant in `tool-approvals.json` is covered by another grant. Warns, and `--fix` removes the redundant ones. |
-| 4 | **Security Policy** | There is no `Security` section (strict fallback defaults, Public posture, shell off), or `DeploymentPosture` is null with `StrictDefaults` off. Warns when the posture is unset and falls back to Public, when an implicit Personal posture allows host shell, or when `Tools.ShellMode` differs from `Security.ShellExecutionMode`. The daemon uses `Tools.ShellMode`. |
+| 4 | **Security Policy** | `DeploymentPosture` is null with `StrictDefaults` off. Warns when the posture is unset (including no `Security` section) and falls back to Public with shell off, when an implicit Personal posture allows host shell, or when `Tools.ShellMode` differs from `Security.ShellExecutionMode`. The daemon uses `Tools.ShellMode`. |
 | 5 | **Slack ACL** | Slack is enabled with no channel allow-list and no default channel, so channel traffic is denied. Warns when DMs are on with no `AllowedUserIds`. |
 | 6 | **Telemetry** | OTLP is on with no endpoint (warning) or an endpoint that isn't an absolute URI (failure) |
 | 7 | **Secrets JSON** | The file is missing or has unencrypted values (warning), mode wider than `600` (warning, with a `chmod 600` fix), or won't parse (failure) |

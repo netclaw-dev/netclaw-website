@@ -88,10 +88,10 @@ Could not resolve #deploys to a channel the bot can see — fix or remove before
 
 A failed lookup, such as a bad token or missing scope, blocks it the same way with `Slack channel lookup failed: <reason>`. Netclaw no longer saves unresolvable names as inert entries.
 
-Saving the Slack adapter writes these keys to `netclaw.json`: `Slack.Enabled`, `Slack.SocketMode`, `Slack.AllowDirectMessages`, `Slack.AllowedChannelIds`, `Slack.DefaultChannelId`, `Slack.AllowedUserIds`, `Slack.ChannelAudiences` and `Slack.MentionRequiredInThreadByChannel`. The bot and app tokens go to `secrets.json`. Discord and Mattermost write the same shape under their own keys.
+Saving the Slack adapter writes only what you changed, from these `netclaw.json` keys: `Slack.Enabled`, `Slack.AllowDirectMessages`, `Slack.AllowedChannelIds`, `Slack.AllowedUserIds`, `Slack.ChannelAudiences` and `Slack.MentionRequiredInThreadByChannel`. The bot and app tokens go to `secrets.json`. Discord and Mattermost write the same shape under their own keys.
 
 :::caution
-Saving Slack deletes `Slack.DefaultChannelName` and writes `Slack.DefaultChannelId` from the first allowed channel. If you hand-edited display names into `AllowedChannelIds`, re-enter those channels here so they resolve to IDs. A name left in the list matches nothing, and messages from that channel are denied.
+The editor never adds `Slack.SocketMode`, and editing Slack removes an explicit `false`. It keeps a `DefaultChannelId` or `DefaultChannelName` you set by hand while that channel stays in the list, and deletes it when you remove the channel. When it resolves a `DefaultChannelName` to an ID, it replaces the name with `DefaultChannelId`, or drops it if `AllowedChannelIds` already has that ID. If you hand-edited display names into `AllowedChannelIds`, re-enter those channels here so they resolve to IDs. A name left in the list matches nothing, and messages from that channel are denied.
 :::
 
 Token setup is in the per-platform guides: [Slack](/channels/slack/), [Discord](/channels/discord/) and [Mattermost](/channels/mattermost/).

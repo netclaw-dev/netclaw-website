@@ -185,7 +185,7 @@ To find a channel ID with Developer Mode on, right-click the channel and choose 
 
 ### Users
 
-`AllowedUserIds` restricts who gets answers. Empty means everyone in an allowed channel. Non-empty means only the listed users, and everyone else is dropped silently. To copy a user ID, right-click the user and choose **Copy User ID**.
+`AllowedUserIds` restricts who gets answers. Empty means everyone in an allowed channel. Non-empty means only the listed users, and everyone else is dropped silently. The list also applies to approval button clicks, including on prompts from verified automation. To copy a user ID, right-click the user and choose **Copy User ID**.
 
 Listed users are `TrustedInternal` in the [security model](/security/security-model/), and everyone else is `UntrustedExternal`.
 

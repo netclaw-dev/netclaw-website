@@ -133,7 +133,7 @@ Run `netclaw config` → Channels, enable Slack, and paste your tokens. netclaw 
 
 The Channels area lists Slack, Discord and Mattermost with a checkbox each. Once an adapter is set up, its row also shows how many channels and users it allows. Nothing is set up in this capture.
 
-When you save from this screen, netclaw writes the first channel as `DefaultChannelId` and removes `DefaultChannelName`. If you set `DefaultChannelName` by hand, the TUI will replace it.
+Saving from this screen doesn't add `SocketMode` or `DefaultChannelId`. A default channel you set by hand stays while it's in the list. When netclaw resolves your `DefaultChannelName` to an ID, it replaces the name with `DefaultChannelId`, or drops it if `AllowedChannelIds` already has that ID.
 
 ### Manual configuration
 
@@ -231,7 +231,7 @@ To find a channel ID, right-click the channel name, choose **View channel detail
 
 ### Users
 
-`AllowedUserIds` restricts who gets answers. Empty means everyone in an allowed channel. Non-empty means only the listed users, and everyone else is dropped silently. To copy a member ID, open the profile, then the three-dot menu, then **Copy member ID** ([Slack's help article](https://slack.com/help/articles/360003534892)).
+`AllowedUserIds` restricts who gets answers. Empty means everyone in an allowed channel. Non-empty means only the listed users, and everyone else is dropped silently. The list also applies to approval button clicks, including on prompts from verified automation. To copy a member ID, open the profile, then the three-dot menu, then **Copy member ID** ([Slack's help article](https://slack.com/help/articles/360003534892)).
 
 Listed users are `TrustedInternal` in the [security model](/security/security-model/), and everyone else is `UntrustedExternal`.
 

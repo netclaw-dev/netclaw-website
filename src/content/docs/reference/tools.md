@@ -97,7 +97,7 @@ File tools respect the audience's `ReadFiles`, `WriteFiles` and `AttachFiles` ro
 | Tool | What it does | Loaded | Public | Team | Personal | Approval by default | Controlled by |
 |------|--------------|--------|--------|------|----------|---------------------|---------------|
 | `spawn_agent` | Hand a task to a subagent. It returns a run ID at once, the child works in the background, and the result arrives in a later turn as a notice that names its `result.md`. | Deferred | No | Yes | Yes | Runs without a prompt | `SubAgents.Enabled`, `SubAgents.PrefillTimeoutSeconds`, `SubAgents.NoProgressTimeoutSeconds` |
-| `check_agent_run` | Read the status of a child run you started, or ask it to cancel. Subagents can't call it. | Deferred | Yes | Yes | Yes | Runs without a prompt | - |
+| `check_agent_run` | Read the status of a child run, or ask it to cancel. You reach the runs you started and any that a background job turn in the same session started. Subagents can't call it. | Deferred | Yes | Yes | Yes | Runs without a prompt | - |
 
 ### Chat channels
 

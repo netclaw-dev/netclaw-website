@@ -193,7 +193,7 @@ Is that reasonable? On a machine that's yours and holds nothing you can't afford
 
 **Cause:** a prompt is pending. A prompt has no timeout. The session waits until the person who started the request answers.
 
-**Fix:** answer it with **Once** or **Deny**. Only the requester can answer, unless the request came from verified automation. A new message in the thread doesn't dismiss a live prompt. It queues behind it. After a daemon restart a new message does abandon the waiting call. If you'd rather it never wait, grant the command ahead of time or set the tool to `Auto`.
+**Fix:** answer it with **Once** or **Deny**. Only the requester can answer, unless the request came from verified automation. If `AllowedUserIds` is set for Slack, Discord or Mattermost, only listed users can click the buttons. A new message in the thread doesn't dismiss a live prompt. It queues behind it. After a daemon restart a new message does abandon the waiting call. If you'd rather it never wait, grant the command ahead of time or set the tool to `Auto`.
 
 A sub-agent's prompt is different. It has buttons only, and a text reply such as `A` answers nothing while two or more prompts are open (`N approval prompts are open. Use the buttons on the prompt you mean.`). A prompt withdrawn because the child was cancelled, ended or lost, because of a restart, or because the channel can't show it reads like `This approval request was withdrawn because the task that asked for it was cancelled. Nothing ran.` A Mattermost binding with no `CallbackUrl` has no buttons and refuses child consent requests.
 

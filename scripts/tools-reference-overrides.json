@@ -164,7 +164,7 @@
     },
     "check_agent_run": {
       "group": "agents", "order": 2,
-      "summary": "Read the status of a child run you started, or ask it to cancel. Subagents can't call it."
+      "summary": "Read the status of a child run, or ask it to cancel. You reach the runs you started and any that a background job turn in the same session started. Subagents can't call it."
     },
 
     "send_channel_message": {

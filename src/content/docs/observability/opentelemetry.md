@@ -106,6 +106,17 @@ Token consumption and turn tracking across all sessions.
 
 These are aggregate totals across all models and providers, with no per-model or per-provider attribute breakdowns.
 
+### Turn metrics (`Netclaw.Prompts`)
+
+Recorded once when a turn that called the model ends.
+
+| Metric | Type | Attributes | Description |
+|--------|------|------------|-------------|
+| `netclaw.session.turn.model_requests` | Histogram | `origin`, `outcome` | Main model calls in the turn. Provider retries inside one call don't count again. |
+| `netclaw.session.turn.tool_calls` | Histogram | `origin`, `outcome` | Tool calls the model requested in the turn, refused ones included |
+
+`origin` is `interactive`, `automation` or `unknown`. `outcome` is `completed` or `failed`.
+
 ### Channel metrics (`Netclaw.Channels`)
 
 Per-channel message pipeline metrics. Each metric name is prefixed with `netclaw.channel.{channel-type}` where channel type is one of: `slack`, `tui`, `headless`, `signalr`, `reminder`, `webhook`, `discord`, `mattermost`.
